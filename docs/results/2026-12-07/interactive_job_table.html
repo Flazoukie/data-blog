@@ -1,0 +1,830 @@
+
+<html>
+<head>
+<meta charset="utf-8">
+<title>Job Offers Interactive Table</title>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.css">
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.js"></script>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fafafa;
+    padding: 20px;
+  }
+
+  h2 {
+    color: #333;
+  }
+
+  p {
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #555;
+  }
+
+  #cityFilter {
+    margin-bottom: 20px;
+    font-size: 1em;
+  }
+
+  table.dataTable {
+    border-collapse: collapse !important;
+    width: 100%;
+    background-color: white;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  table.dataTable thead {
+    background-color: #333;
+    color: white;
+  }
+
+  table.dataTable th,
+  table.dataTable td {
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+    white-space: normal;
+  }
+
+  table.dataTable tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+  }
+
+  table.dataTable tbody tr:hover {
+    background-color: #eef2f7;
+    transition: background-color 0.2s ease;
+  }
+
+  a {
+    color: #1a73e8;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<h2>Data Science Job Offers by City and Company</h2>
+<p>Use the dropdown to filter by city or the search box to filter by keywords. Click the 🔗 link to view or apply for a job.</p>
+
+<label for="cityFilter"><strong>Filter by City:</strong></label>
+<select id="cityFilter">
+  <option value="">All Cities</option>
+</select>
+
+<table border="1" class="dataframe display" id="jobTable">
+  <thead>
+    <tr style="text-align: right;">
+      <th>City</th>
+      <th>Company</th>
+      <th>Job Offers</th>
+      <th>SortDate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Asbach</td>
+      <td>Grenzebach Group</td>
+      <td>Werkstudent im Bereich Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5939466741?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 23-10-2026</em><br><br>Praktikum im Bereich Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5939537105?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 23-10-2026</em></td>
+      <td>2026-10-23</td>
+    </tr>
+    <tr>
+      <td>Augsburg</td>
+      <td>Airbus</td>
+      <td>Duales Studium B.Sc. (d/m/w) Informatik - Data Science und Künstliche Intelligenz<br><a href='https://www.adzuna.de/details/5829014958?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-08-2026</em></td>
+      <td>2026-08-05</td>
+    </tr>
+    <tr>
+      <td>Augsburg</td>
+      <td>XITASO</td>
+      <td>Studium mit vertiefter Praxis: Data Science B.Sc.<br><a href='https://www.adzuna.de/details/5727348288?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-05-2026</em></td>
+      <td>2026-05-12</td>
+    </tr>
+    <tr>
+      <td>Augsburg</td>
+      <td>XITASO GmbH</td>
+      <td>Studium mit vertiefter Praxis: Data Science B.Sc.<br><a href='https://www.adzuna.de/details/5802896200?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-07-2026</em></td>
+      <td>2026-07-16</td>
+    </tr>
+    <tr>
+      <td>Bensheim</td>
+      <td>Dentsply Sirona</td>
+      <td>Bachelor of Science (B. Sc.) Data Science und KI<br><a href='https://www.adzuna.de/details/5846159755?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 18-08-2026</em></td>
+      <td>2026-08-18</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>4flow</td>
+      <td>(Senior) Data Science Consultant (d/w/m)<br><a href='https://www.adzuna.de/land/ad/5981024139?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=988FD89FAC269B7CCD6AED0E2CA6BD3DD7657FD8' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em></td>
+      <td>2026-11-27</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>BRL Risk Consulting GmbH & Co. KG</td>
+      <td>Praktikant Data Science / Data Engineering im Bereich Risk Advisory Services<br><a href='https://www.adzuna.de/details/5958730467?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 09-11-2026</em></td>
+      <td>2026-11-09</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Bayer</td>
+      <td>Associate Principal Scientist, Preclinical - Data Science & AI (all genders)<br><a href='https://www.adzuna.de/details/5974891219?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 22-11-2026</em></td>
+      <td>2026-11-22</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Bundesdruckerei-Gruppe</td>
+      <td>Werkstudent - Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5969509324?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 18-11-2026</em></td>
+      <td>2026-11-18</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Cafeyn</td>
+      <td>Director of Customer Data & Data Science<br><a href='https://www.adzuna.de/details/5942883685?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 27-10-2026</em></td>
+      <td>2026-10-27</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Mercor</td>
+      <td>Enterprise Data Science Specialist<br><a href='https://www.adzuna.de/details/5836581108?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-08-2026</em><br><br>Data Science Expert - Fully Remote<br><a href='https://www.adzuna.de/details/5835477251?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 10-08-2026</em><br><br>Data Science Specialist - Fully Remote<br><a href='https://www.adzuna.de/details/5841712586?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 14-08-2026</em><br><br>Data Science Expert - Evaluation Specialist<br><a href='https://www.adzuna.de/details/5862103161?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 30-08-2026</em><br><br>Data Science Expert - AI Evaluation<br><a href='https://www.adzuna.de/details/5836581118?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-08-2026</em></td>
+      <td>2026-08-30</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Omterra</td>
+      <td>Werkstudent (w/m/d) Data Science<br><a href='https://www.adzuna.de/details/5991092190?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>PAIR Finance</td>
+      <td>Team Lead (f/m/d) Data Science<br><a href='https://www.adzuna.de/details/5982021782?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 28-11-2026</em></td>
+      <td>2026-11-28</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Prior Labs</td>
+      <td>Research Scientist, Foundational Data Science<br><a href='https://www.adzuna.de/details/5788539455?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-07-2026</em></td>
+      <td>2026-07-05</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>S Rating und Risikosysteme GmbH</td>
+      <td>Werkstudent (m/w/d) – Risikomanagement / Data Science<br><a href='https://www.adzuna.de/details/5945169889?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 29-10-2026</em><br><br>Projektleiter (m/w/d) – Data Science in der Banksteuerung<br><a href='https://www.adzuna.de/details/5955039913?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 06-11-2026</em></td>
+      <td>2026-11-06</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Simon-Kucher</td>
+      <td>Manager Data Science & (Gen)AI (m/f/d)<br><a href='https://www.adzuna.de/details/5875723293?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 08-09-2026</em><br><br>Praktikum Associate Consultant Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5875725147?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 08-09-2026</em></td>
+      <td>2026-09-08</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>dida Machine Learning</td>
+      <td>Data Science Consultant (all genders) - Hybrid, Berlin/Frankfurt<br><a href='https://www.adzuna.de/details/5991424036?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Besigheim</td>
+      <td>Müller</td>
+      <td>DHBW Data Science & KI - Smart Operations Management- 2027<br><a href='https://www.adzuna.de/details/5991349460?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Blaustein</td>
+      <td>Liebherr-Digital Development Center GmbH</td>
+      <td>Senior Software Architect - E/E Platform (m/f/d)<br><a href='https://www.adzuna.de/land/ad/5969300508?se=6Lp3lnzy8RGIp-gOppKEZg&utm_medium=api&utm_source=a4bcf954&v=A9E7BB217374D6D4808B9600759FA6323F6C9A06' target='_blank'>🔗 Link</a><br><em>date: 17-11-2026</em></td>
+      <td>2026-11-17</td>
+    </tr>
+    <tr>
+      <td>Bremen</td>
+      <td>Peak One GmbH</td>
+      <td>Data Engineer - Plattformaufbau & Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5989009358?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em><br><br>Data Engineer - Plattformaufbau & Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5986692412?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Bremen</td>
+      <td>der affinis</td>
+      <td>(Senior) Consultant (w/m/d) - Data Science & Machine Learning<br><a href='https://www.adzuna.de/details/5861330040?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 29-08-2026</em><br><br>(Senior) Consultant (w/m/d) - Data Science & Generative KI<br><a href='https://www.adzuna.de/details/5861238246?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 29-08-2026</em></td>
+      <td>2026-08-29</td>
+    </tr>
+    <tr>
+      <td>Coburg</td>
+      <td>HUK-COBURG</td>
+      <td>Teamlead Data Science (w/m/d)<br><a href='https://www.adzuna.de/details/5973115152?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 20-11-2026</em></td>
+      <td>2026-11-20</td>
+    </tr>
+    <tr>
+      <td>Coburg</td>
+      <td>HUK-COBURG Versicherungsgruppe</td>
+      <td>Teamlead Data Science (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5971984066?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=014D2CD9CA7B573036E9BA3B495D93AAEC73A3F0' target='_blank'>🔗 Link</a><br><em>date: 19-11-2026</em></td>
+      <td>2026-11-19</td>
+    </tr>
+    <tr>
+      <td>Cologne</td>
+      <td>Meyerthole Siems Kohlruss Ges. für aktuarielle Beratung mbH</td>
+      <td>Mathematiker/Aktuar (d/m/w) Data Science/Pricing/Risikomanagement/Solvency II<br><a href='https://www.adzuna.de/land/ad/5843635016?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=FC34432F8F1EA4757C968380D31761046B387AA2' target='_blank'>🔗 Link</a><br><em>date: 16-08-2026</em></td>
+      <td>2026-08-16</td>
+    </tr>
+    <tr>
+      <td>Cologne</td>
+      <td>Zurich Gruppe Deutschland</td>
+      <td>Werkstudent im Bereich Data Science & AI (m/w/d)<br><a href='https://www.adzuna.de/details/5989570295?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Cologne</td>
+      <td>twomynds</td>
+      <td>AI & Data Science Consultant (m/w/d)<br><a href='https://www.adzuna.de/details/5804554861?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 17-07-2026</em><br><br>Data Science & Solutions Consultant (m/w/d)<br><a href='https://www.adzuna.de/details/5804550589?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 17-07-2026</em></td>
+      <td>2026-07-17</td>
+    </tr>
+    <tr>
+      <td>Darmstadt</td>
+      <td>COMPREDICT GmbH</td>
+      <td>(Senior) Data Science Specialist – Virtual Sensor (m/f/d)<br><a href='https://www.adzuna.de/land/ad/5961200459?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=0BECB55D27C6152BFD777E29D605C8E18D58BFC2' target='_blank'>🔗 Link</a><br><em>date: 11-11-2026</em></td>
+      <td>2026-11-11</td>
+    </tr>
+    <tr>
+      <td>Darmstadt</td>
+      <td>Compredict</td>
+      <td>(Senior) Data Science Specialist – Virtual Sensor<br><a href='https://www.adzuna.de/details/5911697682?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 04-10-2026</em></td>
+      <td>2026-10-04</td>
+    </tr>
+    <tr>
+      <td>Darmstadt</td>
+      <td>Hochschule Darmstadt</td>
+      <td>Data Science (Master of Science) (m/w/d) - dual<br><a href='https://www.adzuna.de/details/5456622923?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 20-10-2025</em><br><br>Data Science (Master of Science) (m/w/d) - dual<br><a href='https://www.adzuna.de/details/5829018599?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-08-2026</em></td>
+      <td>2026-08-05</td>
+    </tr>
+    <tr>
+      <td>Dortmund</td>
+      <td>Dr. Ausbüttel GmbH & Co. KG</td>
+      <td>Head of AI & Data Science (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5810579233?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=E5CB564F625F7AC343A646D91B42342134CC24FB' target='_blank'>🔗 Link</a><br><em>date: 22-07-2026</em><br><br>Head of AI & Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5904272354?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 30-09-2026</em></td>
+      <td>2026-09-30</td>
+    </tr>
+    <tr>
+      <td>Dusseldorf</td>
+      <td>Ayvens</td>
+      <td>Data Science & Pricing Specialist (w/m/d)<br><a href='https://www.adzuna.de/details/5964833189?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 13-11-2026</em></td>
+      <td>2026-11-13</td>
+    </tr>
+    <tr>
+      <td>Dusseldorf</td>
+      <td>Henkel</td>
+      <td>Head of Applied Data Science (d/f/m)<br><a href='https://www.adzuna.de/details/5898471787?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 25-09-2026</em></td>
+      <td>2026-09-25</td>
+    </tr>
+    <tr>
+      <td>Dusseldorf</td>
+      <td>TARGOBANK</td>
+      <td>Praktikum Marketing / Data Science (6 Monate)<br><a href='https://www.adzuna.de/details/5987940010?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 03-12-2026</em></td>
+      <td>2026-12-03</td>
+    </tr>
+    <tr>
+      <td>Essen</td>
+      <td>BRL Risk Consulting GmbH & Co. KG</td>
+      <td>Praktikant Data Science / Data Engineering im Bereich Risk Advisory Services<br><a href='https://www.adzuna.de/details/5958730470?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 09-11-2026</em></td>
+      <td>2026-11-09</td>
+    </tr>
+    <tr>
+      <td>Essen</td>
+      <td>Deichmann SE</td>
+      <td>(Senior) Product Owner Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5989924084?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Frankenberg, Hesse</td>
+      <td>FingerHaus GmbH</td>
+      <td>Data Software Engineer / IT-Spezialist Daten & Digitalisierung (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5928821343?se=OkIomXzy8RGIp-gOppKEZg&utm_medium=api&utm_source=a4bcf954&v=E981FEE90F46B51B524A22DFE288D8DDBB289DE7' target='_blank'>🔗 Link</a><br><em>date: 15-10-2026</em></td>
+      <td>2026-10-15</td>
+    </tr>
+    <tr>
+      <td>Frankenthal</td>
+      <td>KSB</td>
+      <td>Praktikum/Abschlussarbeit im Bereich Data Science<br><a href='https://www.adzuna.de/details/5299866746?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-07-2025</em></td>
+      <td>2025-07-12</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>C24 Bank GmbH</td>
+      <td>Teamleitung Produktmanagement (m/w/d) Fraud Detection & AFC KI<br><a href='https://www.adzuna.de/details/5990679739?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em><br><br>(Senior) Produktmanager (m/w/d) KI-Agenten Anti Financial Crime<br><a href='https://www.adzuna.de/land/ad/5985054934?se=6qDPl3zy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=73695BE0177839A120BEB4D3143078DFE0A70CAD' target='_blank'>🔗 Link</a><br><em>date: 01-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>CGI</td>
+      <td>Business Analyst Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5965875452?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 14-11-2026</em></td>
+      <td>2026-11-14</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>Deutsche Bundesbank</td>
+      <td>Praktikum im Bereich Data Engineering/Data Science des Generaldirektorats Finanzstabilität<br><a href='https://www.adzuna.de/details/5937063737?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 22-10-2026</em></td>
+      <td>2026-10-22</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>Deutsche Gesellschaft für Internationale Zusammenarbeit&nbsp;&nbsp;GmbH</td>
+      <td>Duales Studium Wirtschaftsinformatik Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5941826991?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 26-10-2026</em></td>
+      <td>2026-10-26</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>KFW Konzern</td>
+      <td>Senior Referent Data Science (w/m/d) - Inklusiver Job&nbsp;&nbsp; <br><a href='https://www.adzuna.de/details/5977435647?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 24-11-2026</em></td>
+      <td>2026-11-24</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>ainovi GmbH</td>
+      <td>(Senior) Consultant MLOps (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5934250606?se=OkIomXzy8RGIp-gOppKEZg&utm_medium=api&utm_source=a4bcf954&v=C3AEDAFFA9496D8FF358BD71E9860432D6A31621' target='_blank'>🔗 Link</a><br><em>date: 19-10-2026</em></td>
+      <td>2026-10-19</td>
+    </tr>
+    <tr>
+      <td>Freiberg</td>
+      <td>Siltronic AG</td>
+      <td>Duales Studium Data Science und Künstliche Intelligenz<br><a href='https://www.adzuna.de/details/5576690121?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 09-01-2026</em></td>
+      <td>2026-01-09</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>BRL Risk Consulting & Co. KG</td>
+      <td>Praktikum Data Science & Engineering im Risk Advisory (m/w/d)<br><a href='https://www.adzuna.de/details/5970579216?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 18-11-2026</em></td>
+      <td>2026-11-18</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>BRL Risk Consulting GmbH & Co. KG</td>
+      <td>Praktikant Data Science / Data Engineering im Bereich Risk Advisory Services<br><a href='https://www.adzuna.de/details/5958730468?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 09-11-2026</em></td>
+      <td>2026-11-09</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Berlin School of Business and Innovation</td>
+      <td>Freelance Lecturers in Data Science and Artificial Intelligence – BSBI Hamburg<br><a href='https://www.adzuna.de/details/5727190298?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-05-2026</em></td>
+      <td>2026-05-12</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>CGI</td>
+      <td>Duales Masterstudium Applied Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5978626894?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 25-11-2026</em><br><br>Duales Masterstudium Applied Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5978300592?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 25-11-2026</em></td>
+      <td>2026-11-25</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>DAK-Gesundheit</td>
+      <td>Senior Spezialist Haushaltsplanung (m/w/d)<br><a href='https://www.adzuna.de/details/5983798552?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 01-12-2026</em></td>
+      <td>2026-12-01</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>EDEKA ZENTRALE Stiftung & Co. KG</td>
+      <td>Business Analyst Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5863612058?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 01-09-2026</em></td>
+      <td>2026-09-01</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Eraneos</td>
+      <td>Senior Manager Data Science & AI Engineering (all genders)<br><a href='https://www.adzuna.de/details/5893960938?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 22-09-2026</em></td>
+      <td>2026-09-22</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Eraneos Germany GmbH</td>
+      <td>Senior Manager Data Science & AI Engineering (w/m/d)<br><a href='https://www.adzuna.de/details/5895624106?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 23-09-2026</em></td>
+      <td>2026-09-23</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>GUS Germany GmbH</td>
+      <td>Freelance Lecturers in Data Science and Artificial Intelligence – BSBI Hamburg<br><a href='https://www.adzuna.de/details/5588964229?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 17-01-2026</em></td>
+      <td>2026-01-17</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Global University Systems</td>
+      <td>Freelance Lecturers in Data Science and Artificial Intelligence – BSBI Hamburg<br><a href='https://www.adzuna.de/details/5727306528?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-05-2026</em></td>
+      <td>2026-05-12</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Lufthansa Technik AG</td>
+      <td>Internship Data Science & Business Analytics<br><a href='https://www.adzuna.de/details/5979050734?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 26-11-2026</em></td>
+      <td>2026-11-26</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>SinnKontor</td>
+      <td>Werkstudent:in Data Science (m/w/d) - Tegtmeier Internet Solutions<br><a href='https://www.adzuna.de/details/5946141260?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 29-10-2026</em></td>
+      <td>2026-10-29</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Statista</td>
+      <td>Senior Consultant Data Science & AI (m/f/d)<br><a href='https://www.adzuna.de/details/5834814125?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 09-08-2026</em></td>
+      <td>2026-08-09</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>adjoe</td>
+      <td>Data Science Lead<br><a href='https://www.adzuna.de/details/5978680923?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 25-11-2026</em><br><br>Working Student - Data Science (f/m/d)<br><a href='https://www.adzuna.de/details/5967004436?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 15-11-2026</em></td>
+      <td>2026-11-25</td>
+    </tr>
+    <tr>
+      <td>Hanover</td>
+      <td>Genoverband e.V.</td>
+      <td>IT-Revisor / Expert Internal IT Audit (m/w/d)<br><a href='https://www.adzuna.de/details/5983607536?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 30-11-2026</em></td>
+      <td>2026-11-30</td>
+    </tr>
+    <tr>
+      <td>Heidelberg</td>
+      <td>Schiller International University</td>
+      <td>Adjunct Instructor in Data Science Computer - Science (Immediate Appointment)<br><a href='https://www.adzuna.de/details/5798717578?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 13-07-2026</em></td>
+      <td>2026-07-13</td>
+    </tr>
+    <tr>
+      <td>Heidenheim an der Brenz</td>
+      <td>Voith SE & Co. KG</td>
+      <td>Senior Manager Data Analytics & Data Science (m|w|d)<br><a href='https://www.adzuna.de/details/5950576759?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-11-2026</em><br><br>Senior Manager Data Analytics & Data Science (m w d)<br><a href='https://www.adzuna.de/details/5987452760?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 03-12-2026</em></td>
+      <td>2026-12-03</td>
+    </tr>
+    <tr>
+      <td>Jena</td>
+      <td>MP Jena</td>
+      <td>Data Science Software Engineer (gn)<br><a href='https://www.adzuna.de/details/5922414441?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 10-10-2026</em></td>
+      <td>2026-10-10</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>Atruvia AG</td>
+      <td>Duales Studium Data Science & Künstliche Intelligenz B.Sc.<br><a href='https://www.adzuna.de/land/ad/5960578303?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=F13D783E8B86268D1F226F485B59D99B16250E2E' target='_blank'>🔗 Link</a><br><em>date: 10-11-2026</em><br><br>Duales Studium Data Science & Künstliche Intelligenz B.Sc.<br><a href='https://www.adzuna.de/details/5992988581?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 07-12-2026</em></td>
+      <td>2026-12-07</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>Deutsche Telekom AG</td>
+      <td>Duales Studium Data Science und Künstliche Intelligenz (m/w/d)<br><a href='https://www.adzuna.de/details/5838225281?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-08-2026</em></td>
+      <td>2026-08-12</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>Disy Informationssysteme</td>
+      <td>Duales Studium Data Science und Künstliche Intelligenz<br><a href='https://www.adzuna.de/details/5934431051?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 19-10-2026</em></td>
+      <td>2026-10-19</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>dm-drogerie markt GmbH + Co. KG</td>
+      <td>StudiumPLUS Praxis Data Science (B.Sc.) (w/m/d)<br><a href='https://www.adzuna.de/details/5831199246?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 07-08-2026</em></td>
+      <td>2026-08-07</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>dmTECH</td>
+      <td>Duales Studium Data Science und Künstliche Intelligenz (B. Sc.) 2027<br><a href='https://www.adzuna.de/details/5965408575?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 14-11-2026</em></td>
+      <td>2026-11-14</td>
+    </tr>
+    <tr>
+      <td>Kiel</td>
+      <td>HAW Kiel Hochschule für Angewandte Wissenschaften</td>
+      <td>Duales Studium Data Science (M.Sc.) (m/w/d)<br><a href='https://www.adzuna.de/details/5829017676?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-08-2026</em><br><br>Duales Studium Data Science (M.Sc.) (m/w/d)<br><a href='https://www.adzuna.de/details/5449051835?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 15-10-2025</em></td>
+      <td>2026-08-05</td>
+    </tr>
+    <tr>
+      <td>Ludwigshafen am Rhein</td>
+      <td>Basf France</td>
+      <td>Praktikum Management Consulting im Bereich Data Science / Data Analytics (m/w/d)<br><a href='https://www.adzuna.de/details/4571173892?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-02-2024</em></td>
+      <td>2024-02-16</td>
+    </tr>
+    <tr>
+      <td>Lübeck</td>
+      <td>Drägerwerk AG & Co. KGaA</td>
+      <td>Praktikum Künstliche Intelligenz / Data Science Medizintechnik<br><a href='https://www.adzuna.de/details/5856675348?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 26-08-2026</em></td>
+      <td>2026-08-26</td>
+    </tr>
+    <tr>
+      <td>Marburg</td>
+      <td>GSK Vaccines GmbH</td>
+      <td>Duales Studium 2027 - BA Science Softwaretechnologie FR: Data Science<br><a href='https://www.adzuna.de/details/5767873199?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 18-06-2026</em></td>
+      <td>2026-06-18</td>
+    </tr>
+    <tr>
+      <td>Mosbach</td>
+      <td>MPDV Mikrolab GmbH</td>
+      <td>Duales Studium - Data Science & Künstliche Intelligenz 2027 (B. Sc.)<br><a href='https://www.adzuna.de/details/5992990974?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 07-12-2026</em></td>
+      <td>2026-12-07</td>
+    </tr>
+    <tr>
+      <td>Mulfingen</td>
+      <td>ebm-papst</td>
+      <td>Bachelor of Science: Data Science und Künstliche Intelligenz (Ausbildungsbeginn 2027)<br><a href='https://www.adzuna.de/details/5816463210?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 26-07-2026</em></td>
+      <td>2026-07-26</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>ASMPT GmbH & Co. KG</td>
+      <td>Dualer Student (m/w/d) - Data Science & Scientific Computing Bachelor<br><a href='https://www.adzuna.de/land/ad/5920640832?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=3FBB8794477A99B1591B2D56CD74751D0A700D22' target='_blank'>🔗 Link</a><br><em>date: 09-10-2026</em></td>
+      <td>2026-10-09</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>BRL Risk Consulting GmbH & Co. KG</td>
+      <td>Praktikant Data Science / Data Engineering im Bereich Risk Advisory Services<br><a href='https://www.adzuna.de/details/5958730469?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 09-11-2026</em></td>
+      <td>2026-11-09</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>EnOcean</td>
+      <td>(Senior) AI & Data Science Engineer (m/f/d)<br><a href='https://www.adzuna.de/details/5960577247?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 10-11-2026</em></td>
+      <td>2026-11-10</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>Lebensversicherung von 1871 a. G.</td>
+      <td>Dualer Student Bachelor of Science – Data Science und Künstliche Intelligenz (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5968040472?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=E7CA2DDE8CBD8998189A472FAE9F7692C1CED557' target='_blank'>🔗 Link</a><br><em>date: 16-11-2026</em></td>
+      <td>2026-11-16</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>STAT-UP Statistical Consulting & Data Science</td>
+      <td>Senior Data Science and AI Consultant (m/w/d)<br><a href='https://www.adzuna.de/details/5342337951?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 07-08-2025</em><br><br>Praktikum Data Science and AI Consulting (m/w/d)<br><a href='https://www.adzuna.de/details/5455296092?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 19-10-2025</em></td>
+      <td>2025-10-19</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>Undagrid</td>
+      <td>(Senior) AI & Data Science Engineer (m/f/d)<br><a href='https://www.adzuna.de/details/5966141399?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 14-11-2026</em></td>
+      <td>2026-11-14</td>
+    </tr>
+    <tr>
+      <td>Münster</td>
+      <td>APRIORI - business solutions AG</td>
+      <td>(Senior) Consultant Data Science & AI (m/w/d)<br><a href='https://www.adzuna.de/details/5802970779?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-07-2026</em></td>
+      <td>2026-07-16</td>
+    </tr>
+    <tr>
+      <td>Münster</td>
+      <td>LVM Versicherung</td>
+      <td>Spezialist Data Science (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5989889482?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=DCFD56AA096264481F5E54BDE36DD2E28D392DC2' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em><br><br>Spezialist Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5989944182?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Neckarsulm</td>
+      <td>Lidl Dienstleistung GmbH & Co. KG</td>
+      <td>Praktikum Data Science<br><a href='https://www.adzuna.de/details/5987939112?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 03-12-2026</em></td>
+      <td>2026-12-03</td>
+    </tr>
+    <tr>
+      <td>Neckarsulm</td>
+      <td>Lidl Stiftung & Co. KG</td>
+      <td>Duales Studium Wirtschaftsinformatik - Data Science 2027<br><a href='https://www.adzuna.de/details/5867156926?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-09-2026</em><br><br>Duales Studium Data Science und KI - Smart Operations Management 2027<br><a href='https://www.adzuna.de/details/5867748095?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 03-09-2026</em></td>
+      <td>2026-09-03</td>
+    </tr>
+    <tr>
+      <td>Neuss</td>
+      <td>Creditreform</td>
+      <td>Team Lead Data Science, Statistik & ML (m/w/d)<br><a href='https://www.adzuna.de/details/5970563815?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 18-11-2026</em></td>
+      <td>2026-11-18</td>
+    </tr>
+    <tr>
+      <td>Niederalfingen</td>
+      <td>PlanB. GmbH</td>
+      <td>Senior AI Engineer (m/w/d) - Data Science / GenAI<br><a href='https://www.adzuna.de/details/5828503529?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-08-2026</em></td>
+      <td>2026-08-05</td>
+    </tr>
+    <tr>
+      <td>Nuremberg</td>
+      <td>Career @ Symanto</td>
+      <td>Data Science Consultant (m/f/x/d)<br><a href='https://www.adzuna.de/details/5776860396?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 25-06-2026</em></td>
+      <td>2026-06-25</td>
+    </tr>
+    <tr>
+      <td>Oberkochen</td>
+      <td>Akkodis</td>
+      <td>Data Scientist AI & Machine Learning (m/w/d)<br><a href='https://www.adzuna.de/details/5912940067?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-10-2026</em></td>
+      <td>2026-10-05</td>
+    </tr>
+    <tr>
+      <td>Oberkochen</td>
+      <td>FERCHAU GmbH</td>
+      <td>AI Data Science Engineer (m/w/d)<br><a href='https://www.adzuna.de/details/5839580885?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 13-08-2026</em></td>
+      <td>2026-08-13</td>
+    </tr>
+    <tr>
+      <td>Oberkochen</td>
+      <td>ZEISS</td>
+      <td>Internship Data Science (f/m/x)<br><a href='https://www.adzuna.de/details/5984982545?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 01-12-2026</em></td>
+      <td>2026-12-01</td>
+    </tr>
+    <tr>
+      <td>Oberkochen</td>
+      <td>cigus GmbH</td>
+      <td>AI & Data Science Engineer (m/w/d)<br><a href='https://www.adzuna.de/details/5958876945?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 09-11-2026</em></td>
+      <td>2026-11-09</td>
+    </tr>
+    <tr>
+      <td>Plattling</td>
+      <td>Rubix</td>
+      <td>Dualer Student (m/w/d) - KI & Data Science<br><a href='https://www.adzuna.de/details/5934407943?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 19-10-2026</em></td>
+      <td>2026-10-19</td>
+    </tr>
+    <tr>
+      <td>Radolfzell</td>
+      <td>Sybit GmbH</td>
+      <td>Duales Studium Data Science & KI (m/w/d) ab 01.09.2027<br><a href='https://www.adzuna.de/land/ad/5989888566?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=6461D42FDD830CA2C2082A8B8FCC69343A48EA88' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Ravensburg</td>
+      <td>ACA</td>
+      <td>DHBW Studium Data Science & KI (m/w/d)<br><a href='https://www.adzuna.de/details/5961965188?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-11-2026</em></td>
+      <td>2026-11-11</td>
+    </tr>
+    <tr>
+      <td>Reutlingen</td>
+      <td>Bosch Gruppe</td>
+      <td>PreMaster Programm Data Science and Process Control for Semiconductor Manufacturing - Ingenieur:in für CVD Prozesse (w/m/div)<br><a href='https://www.adzuna.de/details/5961292054?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-11-2026</em></td>
+      <td>2026-11-11</td>
+    </tr>
+    <tr>
+      <td>Roding</td>
+      <td>MB Automation & Co. KG</td>
+      <td>Duales Studium im Bereich Künstliche Intelligenz und Data Science<br><a href='https://www.adzuna.de/details/5588400364?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-01-2026</em></td>
+      <td>2026-01-16</td>
+    </tr>
+    <tr>
+      <td>Rostock</td>
+      <td>AIDA Cruises</td>
+      <td>Werkstudent Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5977866378?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 25-11-2026</em></td>
+      <td>2026-11-25</td>
+    </tr>
+    <tr>
+      <td>Rostock</td>
+      <td>Max Planck Institute for Demographic Research</td>
+      <td>Population and Social Data Science Summer Incubator Program<br><a href='https://www.adzuna.de/details/5931141507?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 17-10-2026</em></td>
+      <td>2026-10-17</td>
+    </tr>
+    <tr>
+      <td>Schwarzheide</td>
+      <td>Basf France</td>
+      <td>Praktikum Data Science in der Digitalisierung (m/w/d)<br><a href='https://www.adzuna.de/details/5062249327?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 24-02-2025</em></td>
+      <td>2025-02-24</td>
+    </tr>
+    <tr>
+      <td>Siegelsbach</td>
+      <td>MANN & SCHRÖDER COSMETICS GROUP</td>
+      <td>Duales Studium (m/w/d) - Data Science & KI<br><a href='https://www.adzuna.de/details/5960303702?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 10-11-2026</em></td>
+      <td>2026-11-10</td>
+    </tr>
+    <tr>
+      <td>Siegelsbach</td>
+      <td>Mann & Schröder</td>
+      <td>Duales Studium (m/w/d) - Data Science & KI<br><a href='https://www.adzuna.de/details/5961865473?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-11-2026</em></td>
+      <td>2026-11-11</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>DYMATRIX GmbH</td>
+      <td>Duales Studium Data Science und Künstliche Intelligenz (B.Sc.)<br><a href='https://www.adzuna.de/details/5951784554?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 03-11-2026</em></td>
+      <td>2026-11-03</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Deutsche Telekom AG</td>
+      <td>Duales Studium Data Science und Künstliche Intelligenz (m/w/d)<br><a href='https://www.adzuna.de/details/5802937342?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-07-2026</em></td>
+      <td>2026-07-16</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>FERCHAU Contract GmbH</td>
+      <td>Product Owner Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5980449115?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em></td>
+      <td>2026-11-27</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>HCIE</td>
+      <td>Data Science Expert (m/w/d)<br><a href='https://www.adzuna.de/details/5878627490?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 10-09-2026</em></td>
+      <td>2026-09-10</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>IT|S|Care - IT-Services für den Gesundheitsmarkt GbR</td>
+      <td>Duales Studium Wirtschaftsinformatik – Data Science (B.Sc.) (m/w/d)<br><a href='https://www.adzuna.de/details/5968803366?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 17-11-2026</em></td>
+      <td>2026-11-17</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>TRUMPF Group</td>
+      <td>Praktikum im Bereich Data Engineering und Data Science (SS27)<br><a href='https://www.adzuna.de/details/5908332745?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-10-2026</em></td>
+      <td>2026-10-02</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Trelleborg Sealing Solutions Germany GmbH</td>
+      <td>Duales Studium Wirtschaftsinformatik-Data Science, Studienbeginn 2027 (m/w/d)<br><a href='https://www.adzuna.de/details/5930031927?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-10-2026</em></td>
+      <td>2026-10-16</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Universität Hohenheim</td>
+      <td>Postdoctoral Positions in Applied Agricultural and Food Security Data Science<br><a href='https://www.adzuna.de/details/5968964639?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 17-11-2026</em></td>
+      <td>2026-11-17</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>WGV - Württembergische Gemeinde-Versicherung a.G.</td>
+      <td>DHBW-Studium Bachelor of Science – Wirtschaftsinformatik Data Science<br><a href='https://www.adzuna.de/land/ad/5956366346?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=4ABB44BD237BE41CC554B1F84191A658D1D0B23B' target='_blank'>🔗 Link</a><br><em>date: 07-11-2026</em><br><br>DHBW-Studium Bachelor of Science – Wirtschaftsinformatik Data Science<br><a href='https://www.adzuna.de/details/5992993852?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 07-12-2026</em></td>
+      <td>2026-12-07</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>WGV Versicherung</td>
+      <td>DHBW-Studium Bachelor of Science - Wirtschaftsinformatik Data Science<br><a href='https://www.adzuna.de/details/5809950831?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 22-07-2026</em></td>
+      <td>2026-07-22</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Wolters Kluwer Tax & Accounting Deutschland GmbH</td>
+      <td>Duales Studium Bachelor der Wirtschaftsinformatik - Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5974558090?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 22-11-2026</em><br><br>Duales Studium Bachelor der Wirtschaftsinformatik - Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5985686055?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-12-2026</em></td>
+      <td>2026-12-02</td>
+    </tr>
+    <tr>
+      <td>Tiengen</td>
+      <td>BBC Cellpack GmbH</td>
+      <td>Dualer Student (m/w/d) Data Science und Künstliche Intelligenz – Digitale Produktion (B.Sc.) ab Oktober 2027<br><a href='https://www.adzuna.de/land/ad/5886088124?se=KrBGlXzy8RGJBqiZA53lQg&utm_medium=api&utm_source=a4bcf954&v=7196F8834356BB8DC8663978F2C5A05273F9A62B' target='_blank'>🔗 Link</a><br><em>date: 16-09-2026</em></td>
+      <td>2026-09-16</td>
+    </tr>
+    <tr>
+      <td>Weiden in der Oberpfalz</td>
+      <td>Witt-Gruppe</td>
+      <td>Duales Studium Künstliche Intelligenz & Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5980472921?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em><br><br>Bachelorarbeit Data Science / Datenmanagement mit Werkstudententätigkeit (m/w/d)<br><a href='https://www.adzuna.de/details/5985846448?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-12-2026</em><br><br>Bachelorarbeit Data Science / Datenmanagement mit Werkstudententätigkeit (m/w/d)<br><a href='https://www.adzuna.de/details/5985860225?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-12-2026</em><br><br>Duales Studium Künstliche Intelligenz & Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5980798770?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em></td>
+      <td>2026-12-02</td>
+    </tr>
+    <tr>
+      <td>Weil am Rhein</td>
+      <td>Sparkassen Personalberatung GmbH</td>
+      <td>Bachelor Data Science und Künstliche Intelligenz (B.Sc.)<br><a href='https://www.adzuna.de/details/5976919790?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 24-11-2026</em></td>
+      <td>2026-11-24</td>
+    </tr>
+    <tr>
+      <td>Wiesbaden</td>
+      <td>R+V Allgemeine Versicherung AG</td>
+      <td>Data Science Experte für Customer Intelligence (m/w/d)<br><a href='https://www.adzuna.de/details/5990314434?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em><br><br>Senior Controller mit Schwerpunkt Data Science/ SQL (m/w/d)<br><a href='https://www.adzuna.de/details/5985511999?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Wuppertal</td>
+      <td>Bayer</td>
+      <td>Associate Principal Scientist, Preclinical - Data Science & AI (all genders)<br><a href='https://www.adzuna.de/details/5973913489?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 21-11-2026</em></td>
+      <td>2026-11-21</td>
+    </tr>
+    <tr>
+      <td>Würzburg</td>
+      <td>XXXLutz Deutschland</td>
+      <td>Duales Studium Data Science & KI - Bachelor of Science 2027<br><a href='https://www.adzuna.de/details/5987892877?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 03-12-2026</em></td>
+      <td>2026-12-03</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+$(document).ready(function() {
+    var table = $('#jobTable').DataTable({
+        "pageLength": 10,
+        "lengthMenu": [5, 10, 20, 50],
+        "order": [[3, 'desc']],
+        "columnDefs": [
+            {
+                "targets": 3,
+                "visible": false,
+                "searchable": false
+            }
+        ]
+    });
+
+    // Populate City filter dropdown
+    var uniqueCities = table.column(0).data().unique().sort();
+    uniqueCities.toArray().forEach(function(city) {
+        $('#cityFilter').append(`<option value="${city}">${city}</option>`);
+    });
+
+    // Filter table by selected city
+    $('#cityFilter').on('change', function() {
+        var selected = $(this).val();
+        if (selected) {
+            table.column(0).search('^' + selected + '$', true, false).draw();
+        } else {
+            table.column(0).search('').draw();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
