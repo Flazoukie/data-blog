@@ -1,0 +1,1040 @@
+
+<html>
+<head>
+<meta charset="utf-8">
+<title>Job Offers Interactive Table</title>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.css">
+<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.js"></script>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fafafa;
+    padding: 20px;
+  }
+
+  h2 {
+    color: #333;
+  }
+
+  p {
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    color: #555;
+  }
+
+  #cityFilter {
+    margin-bottom: 20px;
+    font-size: 1em;
+  }
+
+  table.dataTable {
+    border-collapse: collapse !important;
+    width: 100%;
+    background-color: white;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  table.dataTable thead {
+    background-color: #333;
+    color: white;
+  }
+
+  table.dataTable th,
+  table.dataTable td {
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+    white-space: normal;
+  }
+
+  table.dataTable tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+  }
+
+  table.dataTable tbody tr:hover {
+    background-color: #eef2f7;
+    transition: background-color 0.2s ease;
+  }
+
+  a {
+    color: #1a73e8;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<h2>Data Science Job Offers by City and Company</h2>
+<p>Use the dropdown to filter by city or the search box to filter by keywords. Click the 🔗 link to view or apply for a job.</p>
+
+<label for="cityFilter"><strong>Filter by City:</strong></label>
+<select id="cityFilter">
+  <option value="">All Cities</option>
+</select>
+
+<table border="1" class="dataframe display" id="jobTable">
+  <thead>
+    <tr style="text-align: right;">
+      <th>City</th>
+      <th>Company</th>
+      <th>Job Offers</th>
+      <th>SortDate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Aachen</td>
+      <td>BET Consulting GmbH</td>
+      <td>(Senior-)Consultant (m/w/d) Digitalisierung<br><a href='https://www.adzuna.de/land/ad/5989920545?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=EF6670C38FA51225A1307B30BB632E17A4CDA9DA' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Asbach</td>
+      <td>Grenzebach Group</td>
+      <td>Werkstudent im Bereich Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5939466741?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 23-10-2026</em><br><br>Praktikum im Bereich Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5939537105?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 23-10-2026</em></td>
+      <td>2026-10-23</td>
+    </tr>
+    <tr>
+      <td>Augsburg</td>
+      <td>XITASO</td>
+      <td>Studium mit vertiefter Praxis: Data Science B.Sc.<br><a href='https://www.adzuna.de/details/5727348288?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-05-2026</em></td>
+      <td>2026-05-12</td>
+    </tr>
+    <tr>
+      <td>Augsburg</td>
+      <td>XITASO GmbH</td>
+      <td>Studium mit vertiefter Praxis: Data Science B.Sc.<br><a href='https://www.adzuna.de/details/5802896200?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-07-2026</em></td>
+      <td>2026-07-16</td>
+    </tr>
+    <tr>
+      <td>Babenhausen</td>
+      <td>Almawatech GmbH</td>
+      <td>Masterand (m/w/d) – KI-gestützte Berechnungen in der Wasser- und Abwassertechnik<br><a href='https://www.adzuna.de/land/ad/5938885487?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=6AC875340D6BF2AF82452A9EE5658A512875D3CA' target='_blank'>🔗 Link</a><br><em>date: 23-10-2026</em></td>
+      <td>2026-10-23</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>4flow</td>
+      <td>(Senior) Data Science Consultant (d/w/m)<br><a href='https://www.adzuna.de/land/ad/5989923915?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=22D6FE5C8B57CA405B3E5B61E2A2A7EE73040E8E' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em><br><br>(Senior) Data Science Consultant (d/w/m)<br><a href='https://www.adzuna.de/details/6015213820?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 21-12-2026</em></td>
+      <td>2026-12-21</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>BAM Bundesanstalt für Materialforschung und -prüfung</td>
+      <td>Promovierte*r wissenschaftliche*r Mitarbeiter*in Semantic Knowledge Engineering & Interoperabilität in Materials Science der Fachrichtung Materialwissenschaften, Physik, Informatik, Data Science, Info<br><a href='https://www.adzuna.de/land/ad/6011629699?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=0E7D2E2F1428EB1BCDD9508AF48CF26CCC25D46A' target='_blank'>🔗 Link</a><br><em>date: 19-12-2026</em></td>
+      <td>2026-12-19</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Bundesdruckerei-Gruppe</td>
+      <td>Werkstudent - Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5969509324?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 18-11-2026</em></td>
+      <td>2026-11-18</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Cafeyn</td>
+      <td>Director of Customer Data & Data Science<br><a href='https://www.adzuna.de/details/5942883685?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 27-10-2026</em></td>
+      <td>2026-10-27</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Capgemini Deutschland GmbH</td>
+      <td>Senior GenAI Solution Architect (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5993619969?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=2B3FBF07560C34FBC0A47A22A0320157694A1DB2' target='_blank'>🔗 Link</a><br><em>date: 07-12-2026</em></td>
+      <td>2026-12-07</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Capgemini Invent</td>
+      <td>Senior Consultant / (Senior) Manager Industrial AI Lab & Industry Data Strategy (w/m/d)<br><a href='https://www.adzuna.de/land/ad/6005702418?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=F79BACFCE7ED5A1E5252D1D8A84C7FBBD616C9B0' target='_blank'>🔗 Link</a><br><em>date: 16-12-2026</em><br><br>(Senior) Manager Customer Data & Tech (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5996806005?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=D86CB99A9B62AE3FD86AFDE5E2C9D62388D4808D' target='_blank'>🔗 Link</a><br><em>date: 10-12-2026</em></td>
+      <td>2026-12-16</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>EY Deutschland</td>
+      <td>(Senior) Manager Data & Analytics - Consulting (Financial Services) (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5991853503?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=F704796EFBE4965638AC3561E246F93360C895FA' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em></td>
+      <td>2026-12-06</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>EY-Parthenon</td>
+      <td>EY-Parthenon Berater Enterprise Decision Intelligence - Strategy and Transactions (w/m/d)<br><a href='https://www.adzuna.de/land/ad/6004895963?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=C1CA4F9D5E40C2422C06165FF88DD4934CA09819' target='_blank'>🔗 Link</a><br><em>date: 15-12-2026</em><br><br>EY-Parthenon Manager AI & Data Enterprise Architecture - Strategy and Transactions (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5990009130?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=8417A178E486C175EBDB34F7A795B264636DAB66' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-15</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>IQVIA CSMS GmbH</td>
+      <td>Pharmaberater/Pharmareferenten (m/w/d) für den wissenschaftlichen / pharmazeutischen Außendienst: Großraum Berlin<br><a href='https://www.adzuna.de/land/ad/5992206206?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=171015F460F0692EA580994DB9F4AEADE9F43EAA' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em></td>
+      <td>2026-12-06</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Mercor</td>
+      <td>Enterprise Data Science Specialist<br><a href='https://www.adzuna.de/details/5836581108?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-08-2026</em><br><br>Data Science Expert - Fully Remote<br><a href='https://www.adzuna.de/details/5835477251?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 10-08-2026</em><br><br>Data Science Specialist - Fully Remote<br><a href='https://www.adzuna.de/details/5841712586?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 14-08-2026</em><br><br>Data Science Expert - Evaluation Specialist<br><a href='https://www.adzuna.de/details/5862103161?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 30-08-2026</em><br><br>Data Science Expert - AI Evaluation<br><a href='https://www.adzuna.de/details/5836581118?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-08-2026</em></td>
+      <td>2026-08-30</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>PAIR Finance</td>
+      <td>Team Lead (f/m/d) Data Science<br><a href='https://www.adzuna.de/details/5982021782?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 28-11-2026</em></td>
+      <td>2026-11-28</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Porsche Consulting GmbH</td>
+      <td>(Senior) Consultant (all genders) – Manufacturing & Industrialization<br><a href='https://www.adzuna.de/land/ad/5985342166?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=D9E220BD7C31BDB0A20BF98BF137FF1654C56C86' target='_blank'>🔗 Link</a><br><em>date: 01-12-2026</em></td>
+      <td>2026-12-01</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Prior Labs</td>
+      <td>Research Scientist, Foundational Data Science<br><a href='https://www.adzuna.de/details/5788539455?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 05-07-2026</em></td>
+      <td>2026-07-05</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>RSM Ebner Stolz</td>
+      <td>(Senior) Full Stack Python Developer – Fokus Transaction Advisory Tech (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5992210110?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=E8F59976CEAB1CF9F73799436FBB1108F802E963' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em></td>
+      <td>2026-12-06</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Rebuy Recommerce GmbH</td>
+      <td>Head of Pricing<br><a href='https://www.adzuna.de/land/ad/5973437710?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=6BB4987DA8D2D21A548792B9DD00329E82149427' target='_blank'>🔗 Link</a><br><em>date: 21-11-2026</em><br><br>Head of Pricing (m/f/x)<br><a href='https://www.adzuna.de/land/ad/5985612591?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=07E482CAED23203828F50282FF0967AF54A3BACD' target='_blank'>🔗 Link</a><br><em>date: 02-12-2026</em></td>
+      <td>2026-12-02</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>S Rating und Risikosysteme GmbH</td>
+      <td>Werkstudent (m/w/d) – Risikomanagement / Data Science<br><a href='https://www.adzuna.de/details/5945169889?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 29-10-2026</em><br><br>Projektleiter (m/w/d) – Data Science in der Banksteuerung<br><a href='https://www.adzuna.de/details/5955039913?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 06-11-2026</em></td>
+      <td>2026-11-06</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>S-Kreditpartner GmbH</td>
+      <td>Referent Banksteuerung – Risikomethoden (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6008949572?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=3E37F12FE6EC3CB254FF2790D6FA77D860B2C473' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>SoundCloud</td>
+      <td>Director, Data Science & Analytics<br><a href='https://www.adzuna.de/details/6012638438?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>Würth Deutschland</td>
+      <td>Head of Data & AI Research (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6007569395?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=2FE6338897532466ED70E02D47952538C8FC4E95' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Berlin</td>
+      <td>zeb</td>
+      <td>Consultant - Digitale Transformation und IT-Strategie (w|m|d)<br><a href='https://www.adzuna.de/land/ad/6013648620?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=392E34A1B1B96F0641550C03026D702ECF50FEE1' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Bielefeld</td>
+      <td>STOCKMEIER Holding SE</td>
+      <td>Data, Analytics & AI Lead (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6010091972?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=1EC8FD3ECC0176E0DCC6DA6339EFE6C715EBCE7A' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Bielefeld</td>
+      <td>Sybit GmbH</td>
+      <td>Praxisintegriertes Studium Informatiker/in (m/w/d) ab 01.09.2027<br><a href='https://www.adzuna.de/land/ad/6014368888?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=8B37DF29E5274D93102F7606FDD09CFC5AB1FBB6' target='_blank'>🔗 Link</a><br><em>date: 21-12-2026</em></td>
+      <td>2026-12-21</td>
+    </tr>
+    <tr>
+      <td>Bielefeld</td>
+      <td>Universität Bielefeld</td>
+      <td>Wissenschaftliche*r Mitarbeiter*in (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5989925884?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=CC86EB428A34A5306B1847C57D36D0BA73807C30' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Blaustein</td>
+      <td>Liebherr-Digital Development Center GmbH</td>
+      <td>.NET / Golang Senior Cloud Software Engineer (m/f/d)<br><a href='https://www.adzuna.de/land/ad/6009836417?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=76DCFA58E8EF0B6FC8DF12172EF173157AB8811E' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em><br><br>Java / Golang Senior Cloud Software Engineer (m/f/d)<br><a href='https://www.adzuna.de/land/ad/6008745066?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=D5DB48C9D9B45D86D42B043BA7D7FF5A75D77001' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Blaustein</td>
+      <td>Liebherr-Hausgeräte Vertriebs- und Service GmbH</td>
+      <td>Specialist Stammdatenqualität & -prozesse (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6008745073?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=5B8CF4DF11A7A38E422B644E052EA30F567890E3' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Blaustein</td>
+      <td>Mayser GmbH & Co. KG</td>
+      <td>Senior SAP Inhouse Consultant SD/PP (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5993276269?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=2F315B81D53F11D170151BAEF1050073CE721456' target='_blank'>🔗 Link</a><br><em>date: 07-12-2026</em></td>
+      <td>2026-12-07</td>
+    </tr>
+    <tr>
+      <td>Blaustein</td>
+      <td>Seifert Logistics Group</td>
+      <td>Leiter Digitalisierung, Data und KI (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5990012014?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=14CFEC4428DF477D24C1A17305154FC332FB4E6A' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Bocholt</td>
+      <td>Westfälische Hochschule Gelsenkirchen Bocholt Recklinghausen</td>
+      <td>Professur Volkswirtschaftslehre und Quantitative Methoden (W2)<br><a href='https://www.adzuna.de/land/ad/5989171545?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=B7DAB78414536E0884EF6DF5729857706BD9320E' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Bonn</td>
+      <td>Bundesverband der Deutschen Volksbanken und Raiffeisenbanken BVR</td>
+      <td>Gruppenleitung Risikofrüherkennung (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5990811814?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=2D51BA8BC0FBEB1AA336A546E89A5DCD29E00136' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em><br><br>Gruppenleitung Übergreifendes Datenmanagement (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5989918096?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=D196FB10EFC25EADFD25BAA441C77C20D7C69E78' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Bonn</td>
+      <td>Kautex Textron GmbH & Co.KG</td>
+      <td>Werkstudent in Advanced Manufacturing (m/f/x)<br><a href='https://www.adzuna.de/land/ad/6013647672?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=DB36DB5D0AAF9A2EB51E7A923F893929810DD51A' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em><br><br>Werkstudententätigkeit im Bereich Shopfloor Digitalization (m/w/x)<br><a href='https://www.adzuna.de/land/ad/6015656536?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=2CD4AB0ADA7D8D2E7878EC6B5B11F76A83EBBB9A' target='_blank'>🔗 Link</a><br><em>date: 21-12-2026</em></td>
+      <td>2026-12-21</td>
+    </tr>
+    <tr>
+      <td>Bremen</td>
+      <td>Rheinmetall Electronics GmbH</td>
+      <td>Product Manager - Satellite Monitoring Systems (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5990405104?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=F20E7F60944EF48785062282AABD294F87C8CADE' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Bremen</td>
+      <td>STRABAG Umwelttechnik GmbH</td>
+      <td>Werkstudent:in (m/w/d) Business Intelligence, Microsoft Power Platform & Digitalisierung<br><a href='https://www.adzuna.de/land/ad/6012193605?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=B231B11D98ED1DA9493772F295A678C97411A2D6' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Brunswick</td>
+      <td>Kroschke sign-international GmbH</td>
+      <td>Spezialist Zielgruppenstrategie & Customer Analytics (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6004062775?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=FCEBC9C5C3B5761BF39399C7DFA5FA8A1A98B394' target='_blank'>🔗 Link</a><br><em>date: 14-12-2026</em></td>
+      <td>2026-12-14</td>
+    </tr>
+    <tr>
+      <td>Burg-Sankt Michaelisdonn</td>
+      <td>Schleswig-Holstein Netz GmbH</td>
+      <td>Werkstudent HSEQ Datenvisualisierung Power BI (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6011624679?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=08221B6DBD3FF8085D94EC694461E1C8AB23965A' target='_blank'>🔗 Link</a><br><em>date: 19-12-2026</em></td>
+      <td>2026-12-19</td>
+    </tr>
+    <tr>
+      <td>Coburg</td>
+      <td>HUK-COBURG</td>
+      <td>Teamlead Data Science (w/m/d)<br><a href='https://www.adzuna.de/details/5973115152?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 20-11-2026</em></td>
+      <td>2026-11-20</td>
+    </tr>
+    <tr>
+      <td>Coburg</td>
+      <td>HUK-COBURG Versicherungsgruppe</td>
+      <td>Teamlead Data Science (w/m/d)<br><a href='https://www.adzuna.de/land/ad/6004880473?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=75A7BD3083C5D3761A04BF6BE91411A9A16350E6' target='_blank'>🔗 Link</a><br><em>date: 15-12-2026</em><br><br>DevOps & Platform Engineer für BI-Software (OnPrem und Cloud) (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5994916541?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=900502857B60A30FEB8C584722FB79A235A4F21C' target='_blank'>🔗 Link</a><br><em>date: 08-12-2026</em><br><br>Dienstleistermanager Schadenregulierung (w/m/d)<br><a href='https://www.adzuna.de/land/ad/6007526583?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=4A7E6C114F6A29CD43C19D178029036E9B369518' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Cologne</td>
+      <td>BarmeniaGothaer</td>
+      <td>Senior Expert*in Risikomodellierung & Modellvalidierung<br><a href='https://www.adzuna.de/land/ad/6010496549?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=48CCF6D92858E0F3F0B1F24F457F41816DDE02CA' target='_blank'>🔗 Link</a><br><em>date: 19-12-2026</em><br><br>Senior Aktuar*in Risikomodellierung und internes Modell<br><a href='https://www.adzuna.de/land/ad/6007871584?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=734A597C721C211382B3302650A04D8F8801BCF9' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-19</td>
+    </tr>
+    <tr>
+      <td>Cologne</td>
+      <td>Meyerthole Siems Kohlruss Ges. für aktuarielle Beratung mbH</td>
+      <td>Mathematiker/Aktuar (d/m/w) Data Science/Pricing/Risikomanagement/Solvency II<br><a href='https://www.adzuna.de/land/ad/6008820007?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=E07A4E07E5E24A9ACFE9928ABEC4002988E7E876' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em><br><br>Werkstudent oder Praktikant (d/m/w) Versicherungsmathematik<br><a href='https://www.adzuna.de/land/ad/5990008210?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=F7EDA9DBBDCC0F768C9CF15761D4DB688868610A' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Cologne</td>
+      <td>Schmidt + Clemens GmbH + Co. KG</td>
+      <td>Duale Studenten* Data Science & künstliche Intelligenz Bachelor<br><a href='https://www.adzuna.de/details/6000612421?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-12-2026</em></td>
+      <td>2026-12-12</td>
+    </tr>
+    <tr>
+      <td>Cologne</td>
+      <td>abcfinance GmbH</td>
+      <td>Duales Studium Wirtschaftsinformatik – Künstliche Intelligenz & Data Science (Kooperation mit FHDW) (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6001593204?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=970ACB9F4319824BF82FD43BAF301AF5BD2DA14D' target='_blank'>🔗 Link</a><br><em>date: 12-12-2026</em></td>
+      <td>2026-12-12</td>
+    </tr>
+    <tr>
+      <td>Darmstadt</td>
+      <td>Compredict</td>
+      <td>(Senior) Data Science Specialist – Virtual Sensor<br><a href='https://www.adzuna.de/details/5911697682?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 04-10-2026</em></td>
+      <td>2026-10-04</td>
+    </tr>
+    <tr>
+      <td>Dortmund</td>
+      <td>Amprion GmbH</td>
+      <td>Product Manager Generative AI (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5994412437?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=0B41C996994A8A1743DD0771EC9E6919B3E28198' target='_blank'>🔗 Link</a><br><em>date: 08-12-2026</em></td>
+      <td>2026-12-08</td>
+    </tr>
+    <tr>
+      <td>Dortmund</td>
+      <td>Dr. Ausbüttel GmbH & Co. KG</td>
+      <td>Head of AI & Data Science (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5985612409?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=6BB939D0BD3A0EDFB0F571C40AEE44B339080649' target='_blank'>🔗 Link</a><br><em>date: 02-12-2026</em><br><br>Head of Data Strategy, Analytics & Engineering (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5938622851?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=8907ED066534C67EF4965DAA1EE98278AEC925E7' target='_blank'>🔗 Link</a><br><em>date: 23-10-2026</em></td>
+      <td>2026-12-02</td>
+    </tr>
+    <tr>
+      <td>Dortmund</td>
+      <td>IQVIA Financial Services</td>
+      <td>Bankkaufmann als Business Consultant (m/w/d) – Sparkassenfinanzgruppe / Banken – Financial Services<br><a href='https://www.adzuna.de/land/ad/6007414579?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=E333C187F764D2F175922B9BFF5E35A1360D5592' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Dresden</td>
+      <td>Advanced Mask Technology Center GmbH & Co. KG</td>
+      <td>Werkstudententätigkeit (m/w/d) im Bereich Maintenance<br><a href='https://www.adzuna.de/land/ad/6002875360?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=AB4FD5F39C9EB52957985EC155D71C43B40B371F' target='_blank'>🔗 Link</a><br><em>date: 13-12-2026</em></td>
+      <td>2026-12-13</td>
+    </tr>
+    <tr>
+      <td>Dusseldorf</td>
+      <td>Ayvens</td>
+      <td>Data Science & Pricing Specialist (w/m/d)<br><a href='https://www.adzuna.de/details/5964833189?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 13-11-2026</em></td>
+      <td>2026-11-13</td>
+    </tr>
+    <tr>
+      <td>Dusseldorf</td>
+      <td>EY Deutschland</td>
+      <td>Praktikant Wirtschaftsprüfung im Bereich Banken - Assurance (Financial Services) (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5991853498?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=5F91D64D3C2B25EF13FBBACF5A92139FDCBCA3E7' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em><br><br>Praktikant Wirtschaftsprüfung im Bereich Wealth & Asset Management (Financial Services) (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5991853476?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=776C38FB527F8857CF9BB070F9129D723F01E696' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em></td>
+      <td>2026-12-06</td>
+    </tr>
+    <tr>
+      <td>Dusseldorf</td>
+      <td>Genoverband e.V.</td>
+      <td>Expert Artificial Intelligence (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5995026557?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=CDFDD4D1BB50938C77BA8352141E123FCDC73994' target='_blank'>🔗 Link</a><br><em>date: 08-12-2026</em></td>
+      <td>2026-12-08</td>
+    </tr>
+    <tr>
+      <td>Dusseldorf</td>
+      <td>Rheinmetall IT Solutions GmbH</td>
+      <td>Expert IT License Management (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5991833221?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=C22EE1AD4BF371910594726BFFF2281743DB6513' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em></td>
+      <td>2026-12-06</td>
+    </tr>
+    <tr>
+      <td>Dusseldorf</td>
+      <td>Schneider Electric GmbH</td>
+      <td>Duales Studium | Data Science & Künstliche Intelligenz | Westfälische Hochschule Bocholt | 2027 | w/m/d<br><a href='https://www.adzuna.de/land/ad/5980484009?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=7E390A2AA5A9430ED7AA017CC9F63527621257CB' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em></td>
+      <td>2026-11-27</td>
+    </tr>
+    <tr>
+      <td>Essen</td>
+      <td>Deichmann SE</td>
+      <td>(Senior) Product Owner Data Science (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5989924084?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=B09A5EF6E117160F518FCD612AB9AC38FB8B73E5' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em><br><br>(Senior) Data Scientist (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5988947802?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=50425E8F437E57EFE7F8B1522ED2010C671967E9' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Essen</td>
+      <td>HOCHTIEF PPP Solutions GmbH</td>
+      <td>Product Manager AI & Public Infrastructure (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6005447654?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=19D922DF4219A663E87A561DBA308EDA6F49E9B2' target='_blank'>🔗 Link</a><br><em>date: 15-12-2026</em></td>
+      <td>2026-12-15</td>
+    </tr>
+    <tr>
+      <td>Frankenthal</td>
+      <td>KSB</td>
+      <td>Praktikum/Abschlussarbeit im Bereich Data Science<br><a href='https://www.adzuna.de/details/5299866746?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-07-2025</em></td>
+      <td>2025-07-12</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>C24 Bank GmbH</td>
+      <td>Teamleitung Produktmanagement (m/w/d) Fraud Detection & AFC KI<br><a href='https://www.adzuna.de/land/ad/5990679739?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=2018D74D500378D9E3D8614DE0585BBD1D849C58' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em><br><br>Teamleitung (m/w/d) Produktmanagement AML<br><a href='https://www.adzuna.de/land/ad/5992065587?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=E8F97967614629E9CDB1E1645DA53F1BD9EF261A' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em></td>
+      <td>2026-12-06</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>CGI</td>
+      <td>Business Analyst Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5965875452?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 14-11-2026</em></td>
+      <td>2026-11-14</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>Deutsche Bank AG</td>
+      <td>Praktikum (d/m/w) im Bereich Strategic Transformation & CAO for C&AFC, Team Content Management & Engagement im Chief Operating Office für Compliance & Anti-Financial Crime (COO C&AFC) 2027<br><a href='https://www.adzuna.de/land/ad/6014133683?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=212E222D855B3B874001459D463D8547839D7E52' target='_blank'>🔗 Link</a><br><em>date: 21-12-2026</em></td>
+      <td>2026-12-21</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>Deutsche Bundesbank</td>
+      <td>Mehrere Wirtschaftswissenschaftlerinnen / Wirtschaftswissenschaftler oder Mathematikerinnen / Mathematiker (m/w/d) für das aufsichtliche Meldewesen<br><a href='https://www.adzuna.de/land/ad/6014975956?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=859DE09643EF23B0AC1F221FA83364410D84CF62' target='_blank'>🔗 Link</a><br><em>date: 21-12-2026</em></td>
+      <td>2026-12-21</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>Instaffo GmbH</td>
+      <td>Senior Data Engineer (all genders) in Frankfurt<br><a href='https://www.adzuna.de/land/ad/6008085298?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=596353344AAD1D1A1817D69DF2E5479D9D5C1E59' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>VR Smart Finanz AG</td>
+      <td>Experte Automatisierte Kreditentscheidungssysteme (d/m/w)<br><a href='https://www.adzuna.de/land/ad/5990013804?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=332FED72E9112D31F0B60D2572A484A60010D467' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Frankfurt</td>
+      <td>ainovi GmbH</td>
+      <td>(Senior) Consultant MLOps (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5941299704?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=A736FF124D940EA539FE97EE5BED270601B45398' target='_blank'>🔗 Link</a><br><em>date: 25-10-2026</em><br><br>Senior Consultant SAP BDC, Datasphere, SAC, Planung (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5987176106?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=5758A838D122CDB51E90AD10BC74E4FE0083E63E' target='_blank'>🔗 Link</a><br><em>date: 03-12-2026</em></td>
+      <td>2026-12-03</td>
+    </tr>
+    <tr>
+      <td>Freiberg</td>
+      <td>Siltronic AG</td>
+      <td>Duales Studium Data Science und Künstliche Intelligenz<br><a href='https://www.adzuna.de/details/5576690121?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 09-01-2026</em></td>
+      <td>2026-01-09</td>
+    </tr>
+    <tr>
+      <td>Garching bei München</td>
+      <td>in-tech</td>
+      <td>Duales Studium B.Sc. Angewandte Künstliche Intelligenz - Schwerpunkt GenAI (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6007959089?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=F685993D42F425A223D5A8A0B9C831F1ABD2056A' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Giessen</td>
+      <td>Vereinigte Hagelversicherung VVaG</td>
+      <td>(Senior-) Data Architekt (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5992065200?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=81C9436E04BFB9B79560799ED95DFF66FC34303C' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em></td>
+      <td>2026-12-06</td>
+    </tr>
+    <tr>
+      <td>Giessen</td>
+      <td>ekom21 - Kommunales Gebietsrechenzentrum Hessen</td>
+      <td>Referent für den Unternehmensbereich Vertrieb & Marketing (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6008746118?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=375C704BD61182EBAD04AEE2A56F9EE3B3670B6C' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Cimt ag</td>
+      <td>Cloud Data Engineer - Azure / Python / Pipelines (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6011623770?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=65B2316AB445CCBEA2B7B9972D9EC68A0B7554D0' target='_blank'>🔗 Link</a><br><em>date: 19-12-2026</em></td>
+      <td>2026-12-19</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Deutsche Afrika Linien / John T. Essberger Unternehmensgruppe</td>
+      <td>AI Specialist (w/m/d)<br><a href='https://www.adzuna.de/land/ad/6000265633?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=797466008D4C11F962186032CE3FDD21E87EBCAA' target='_blank'>🔗 Link</a><br><em>date: 11-12-2026</em></td>
+      <td>2026-12-11</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>EDEKA ZENTRALE Stiftung & Co. KG</td>
+      <td>Business Analyst Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5863612058?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 01-09-2026</em></td>
+      <td>2026-09-01</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Eppendorf SE</td>
+      <td>Werkstudent:in Einkauf - C-Teile-Management, Datenanalyse & Lieferantenstammdaten (w/m/d) max. 20 Std./Woche, befristet für 6 Monate<br><a href='https://www.adzuna.de/land/ad/5996438223?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=F39C138D2A946E4264B2DEED18FB6437CD85C4B4' target='_blank'>🔗 Link</a><br><em>date: 09-12-2026</em></td>
+      <td>2026-12-09</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Funk - Internationaler Versicherungsmakler und Risk Consultant</td>
+      <td>Werkstudent (m/w/d) Generative KI<br><a href='https://www.adzuna.de/land/ad/5990010209?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=56B4B4B2DEC3047556D1D5F93F0392A22E455CFA' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Hamburger Energienetze GmbH</td>
+      <td>Azure DevOps Engineer mit Fokus Azure AI (a*)<br><a href='https://www.adzuna.de/land/ad/5980562695?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=E0C40595B71FD49462A55DFB4785176192D93710' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em></td>
+      <td>2026-11-27</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Jungheinrich AG</td>
+      <td>Global Lead AI Solution Architect – Customer Service (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6005367198?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=C90B1852903F7C03D2EA5599BEFFC5C30CCEE511' target='_blank'>🔗 Link</a><br><em>date: 15-12-2026</em></td>
+      <td>2026-12-15</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>Nielsen</td>
+      <td>Digital Measurement Analyst & Consultant (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5981112253?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=B15A3AE5BC270804897AE3BAF49B001D5C3F9DEB' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em></td>
+      <td>2026-11-27</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>PEAC&nbsp;&nbsp;GmbH</td>
+      <td>Manager Risk Measurement & Modelling (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5940310442?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=CA1FB0ECAD3D51CA7E4F642AB2EC75B90E1B88DA' target='_blank'>🔗 Link</a><br><em>date: 24-10-2026</em><br><br>Senior Market & Liquidity Risk Controller (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6011788315?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=6F269A240C10CD2D2955D043E28C87887E89FA0F' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>TKMS GmbH</td>
+      <td>Student Duales Studium (praxisintegrierend) Data Science & Artificial Intelligence (m/w/d), B.Sc., Start 2027<br><a href='https://www.adzuna.de/land/ad/6014974932?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=8374278CC9A8324F5305D268C925433CBBD443A7' target='_blank'>🔗 Link</a><br><em>date: 21-12-2026</em></td>
+      <td>2026-12-21</td>
+    </tr>
+    <tr>
+      <td>Hamburg</td>
+      <td>adjoe</td>
+      <td>Data Science Lead (f/m/d)<br><a href='https://www.adzuna.de/details/5978680923?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 25-11-2026</em><br><br>Working Student - Data Science (f/m/d)<br><a href='https://www.adzuna.de/details/5967004436?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 15-11-2026</em></td>
+      <td>2026-11-25</td>
+    </tr>
+    <tr>
+      <td>Hanover</td>
+      <td>Finanz Informatik GmbH & Co. KG</td>
+      <td>Data Scientist Karten & Payment (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6003544688?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=1376E99411778FF2558B8AD305E6AA62CCC80E39' target='_blank'>🔗 Link</a><br><em>date: 14-12-2026</em><br><br>Business Analyst KI Kartenmanagement (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5998850472?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=096C03CE65E19A7872B1F3773F1DE595AF07374F' target='_blank'>🔗 Link</a><br><em>date: 11-12-2026</em></td>
+      <td>2026-12-14</td>
+    </tr>
+    <tr>
+      <td>Hanover</td>
+      <td>HDI AG</td>
+      <td>Senior Data Scientist / Data Engineer<br><a href='https://www.adzuna.de/land/ad/6012193307?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=B389EA192140C8DB5FE401FF544D2585AA605410' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Hanover</td>
+      <td>ING Deutschland</td>
+      <td>Praktikant Workforce Management (w/m/d)<br><a href='https://www.adzuna.de/land/ad/5989925388?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=2FC8A2CB217489A733B944E708E99311145AEE36' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Heidelberg</td>
+      <td>NAKO e.V</td>
+      <td>Projektmanager*in Secure Processing Environment (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6010091852?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=4722AE9FC469C13EF44BED4EBCE760E6F833D33E' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Heidelberg</td>
+      <td>Universitätsklinikum Heidelberg</td>
+      <td>Technical Platform Specialist - Health & Life Science Alliance Data Space (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6007526541?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=CE35EFD7E3CD478F595AFAD18C5138BC17AF67FE' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Hirschaid</td>
+      <td>Schaeffler Technologies AG & Co. KG</td>
+      <td>Duales Studium (DHBW) - Wirtschaftsinformatik Application Management (d/m/w) 2027<br><a href='https://www.adzuna.de/land/ad/6007871506?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=EE5CD20A1DB81B57ABA5554BA4AE3DD122E0AE18' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em><br><br>Duales Studium (DHBW) - Informatik (d/m/w) 2027<br><a href='https://www.adzuna.de/land/ad/6010138321?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=C9409D5FBEA3257A6C3CCC0AE67C6148B092EDE2' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Immenstadt im Allgäu</td>
+      <td>Bosch Gruppe</td>
+      <td>PreMaster Programm - Digitalisierung und Künstliche Intelligenz im Qualitätsmanagement<br><a href='https://www.adzuna.de/land/ad/6011724214?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=3966BCCA20C7AF009595A84268107A07C9A9400A' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Itzehoe</td>
+      <td>Itzehoer Versicherungen/Brandgilde von 1691 Versicherungsverein a.G.</td>
+      <td>Referent (m/w/d) Versicherungsmathematik, Standort Itzehoe<br><a href='https://www.adzuna.de/land/ad/5972772199?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=A2206A3255CEAFC3FDDCCB4414A3267292498F13' target='_blank'>🔗 Link</a><br><em>date: 20-11-2026</em></td>
+      <td>2026-11-20</td>
+    </tr>
+    <tr>
+      <td>Jena</td>
+      <td>MP Jena</td>
+      <td>Data Science Software Engineer (gn)<br><a href='https://www.adzuna.de/details/5922414441?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 10-10-2026</em></td>
+      <td>2026-10-10</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>Atruvia AG</td>
+      <td>Duales Studium Data Science & Künstliche Intelligenz B.Sc.<br><a href='https://www.adzuna.de/land/ad/6002500390?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=E56F7A21EEA5D9FE8F027D7041AD397346FFFAA0' target='_blank'>🔗 Link</a><br><em>date: 13-12-2026</em></td>
+      <td>2026-12-13</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>Disy Informationssysteme</td>
+      <td>Duales Studium Data Science und Künstliche Intelligenz<br><a href='https://www.adzuna.de/details/5934431051?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 19-10-2026</em></td>
+      <td>2026-10-19</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>Hochschule Karlsruhe - Technik und Wirtschaft</td>
+      <td>Wissenschaftlicher Mitarbeiter (m/w/d) zu „Nachvollziehbaren KI-Anwendungen und Mensch-KI-Teams“<br><a href='https://www.adzuna.de/land/ad/6007113041?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=468F9B6B346C37D4CCBDE239DAC477FCC0D467C2' target='_blank'>🔗 Link</a><br><em>date: 16-12-2026</em></td>
+      <td>2026-12-16</td>
+    </tr>
+    <tr>
+      <td>Karlsruhe</td>
+      <td>anacision GmbH</td>
+      <td>Senior Data Scientist mit Fokus Generative AI (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5967608493?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=CA534D9AA7CDF0E3AF034008F8720E11B08E3E81' target='_blank'>🔗 Link</a><br><em>date: 16-11-2026</em></td>
+      <td>2026-11-16</td>
+    </tr>
+    <tr>
+      <td>Kiel</td>
+      <td>Duale Hochschule Schleswig-Holstein</td>
+      <td>Duales Studium Wirtschaftsinformatik an der DHSH in Kiel<br><a href='https://www.adzuna.de/land/ad/5824804598?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=597F413F415FA674B299D6C66E5EA2E3631D7102' target='_blank'>🔗 Link</a><br><em>date: 02-08-2026</em></td>
+      <td>2026-08-02</td>
+    </tr>
+    <tr>
+      <td>Kulmbach</td>
+      <td>RAPS GmbH & Co. KG</td>
+      <td>Data Architect (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5989924798?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=116545CB5B5D72CACC300F26E00758C6F6F75D99' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Leipzig</td>
+      <td>Energy2market GmbH</td>
+      <td>Portfoliomanager (gn)<br><a href='https://www.adzuna.de/land/ad/6004448957?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=EFD942088B1691962A2629F303F20120ACA09061' target='_blank'>🔗 Link</a><br><em>date: 15-12-2026</em></td>
+      <td>2026-12-15</td>
+    </tr>
+    <tr>
+      <td>Leverkusen</td>
+      <td>Heraeus Epurio GmbH</td>
+      <td>Industrial Solutions Expert (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6011482347?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=C3BCB1FE331DB61621AA721EC10466DDA1E298CB' target='_blank'>🔗 Link</a><br><em>date: 19-12-2026</em></td>
+      <td>2026-12-19</td>
+    </tr>
+    <tr>
+      <td>Lindlar</td>
+      <td>Schmidt + Clemens GmbH + Co. KG</td>
+      <td>Duale Studenten* Data Science & künstliche Intelligenz Bachelor<br><a href='https://www.adzuna.de/land/ad/5999140819?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=5EB214A32285C0EB818D7D9C636686994F8965D8' target='_blank'>🔗 Link</a><br><em>date: 11-12-2026</em><br><br>Dualer Student Data Science & künstliche Intelligenz Bachelor<br><a href='https://www.adzuna.de/details/6007895326?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em><br><br>Duale Studenten Data Science & künstliche Intelligenz Bachelor<br><a href='https://www.adzuna.de/details/6003170065?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 14-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Mannheim</td>
+      <td>BAUHAUS</td>
+      <td>Senior Business Intelligence Analyst (m/w/d) Logistik<br><a href='https://www.adzuna.de/land/ad/5992209969?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=B7498170BF30854D104C3A7928A621300C9AED80' target='_blank'>🔗 Link</a><br><em>date: 06-12-2026</em></td>
+      <td>2026-12-06</td>
+    </tr>
+    <tr>
+      <td>Mannheim</td>
+      <td>MVV Trading GmbH</td>
+      <td>Manager Big Data & IT Operations (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6008744552?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=37F88A3AB2CEDE6E4E02EF976D099EE8AE2CC4B1' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Mannheim</td>
+      <td>Roche</td>
+      <td>Workforce Optimization / Strategies (Data Science) Intern<br><a href='https://www.adzuna.de/details/6005984663?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-12-2026</em></td>
+      <td>2026-12-16</td>
+    </tr>
+    <tr>
+      <td>Mannheim</td>
+      <td>Technische Werke Ludwigshafen am Rhein AG</td>
+      <td>Business Data- und Anforderungsmanager (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5990932525?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=454D86E579D80C3C4EC8E6ACD444A61729F1B55C' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Mosbach</td>
+      <td>Gubesch GmbH</td>
+      <td>Dualer Student (m/w/d) - Studiengang: Data Science und Künstliche Intelligenz an der dualen Hochschule Mosbach<br><a href='https://www.adzuna.de/land/ad/5996346623?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=82FEE271028CF20EDC201B6731FB9B80A375038A' target='_blank'>🔗 Link</a><br><em>date: 09-12-2026</em></td>
+      <td>2026-12-09</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>ASMPT GmbH & Co. KG</td>
+      <td>Dualer Student (m/w/d) - Data Science & Scientific Computing Bachelor<br><a href='https://www.adzuna.de/land/ad/6010180227?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=21317C2A21144645C34119197F692362329725D4' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>EY Deutschland</td>
+      <td>Senior Consultant / Manager SAP Business Data Cloud, SAP BTP AI & Analytics / Consulting (w/m/d)<br><a href='https://www.adzuna.de/land/ad/6011799211?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=766E6F04B640FC06B73A46DEE467416FC2A7081E' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>Galahad SNR GmbH</td>
+      <td>Inhouse Salesforce & Analysis Expert (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5972318576?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=7E3F72EBE7D7D0F395C91ACAFB154737375A37C3' target='_blank'>🔗 Link</a><br><em>date: 20-11-2026</em></td>
+      <td>2026-11-20</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>KNDS Deutschland</td>
+      <td>Integrated Logistic Support Kettenfahrzeuge (Pflichtpraktikum)<br><a href='https://www.adzuna.de/land/ad/6011294224?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=E5BC62868998EC4013D1BD47657D9DDEAB5C59CE' target='_blank'>🔗 Link</a><br><em>date: 19-12-2026</em></td>
+      <td>2026-12-19</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>MAN Truck & Bus Group</td>
+      <td>Product Owner Data & AI (w/m/d) - AI Impact Accelerator<br><a href='https://www.adzuna.de/land/ad/5990976925?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=3E3997D5ED8A720806AFEF4D6B19B2BB61F0354F' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em></td>
+      <td>2026-12-05</td>
+    </tr>
+    <tr>
+      <td>Munich</td>
+      <td>Reply</td>
+      <td>AWS AI Forward Deployed Engineer (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6008819662?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=50E5B634DA3DB0C515925EF01CA3169B3B7CCE00' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Mühldorf a. Inn</td>
+      <td>ODU GmbH & Co. KG</td>
+      <td>AI Lead (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6012293310?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=B5A378C6E11D59FFBBB108AD1D7908E311B199C5' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Münster</td>
+      <td>LVM Versicherung</td>
+      <td>Spezialist Data Science (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5993213816?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=A75322D6ACE1E4279E09A72B15A617421DCB462E' target='_blank'>🔗 Link</a><br><em>date: 07-12-2026</em><br><br>Spezialist Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5989944182?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-07</td>
+    </tr>
+    <tr>
+      <td>Neckarsulm</td>
+      <td>Lidl Stiftung & Co. KG</td>
+      <td>Duales Studium Wirtschaftsinformatik - Data Science 2027<br><a href='https://www.adzuna.de/land/ad/5867156926?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=57538349D517A874951EE6D4F43A60A107187C1F' target='_blank'>🔗 Link</a><br><em>date: 02-09-2026</em><br><br>Duales Studium Data Science und KI - Smart Operations Management 2027<br><a href='https://www.adzuna.de/land/ad/5867748095?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=6CCA5DCD457AACFE0589896DE157FC35B303CC21' target='_blank'>🔗 Link</a><br><em>date: 03-09-2026</em></td>
+      <td>2026-09-03</td>
+    </tr>
+    <tr>
+      <td>Neckarsulm</td>
+      <td>Liebherr-Components Biberach GmbH</td>
+      <td>Data Engineer Bereich Shared Service Center IT (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5980608007?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=1814134D35AF386B0DA7B1E82BCB5F4703E44C4E' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em></td>
+      <td>2026-11-27</td>
+    </tr>
+    <tr>
+      <td>Neckarsulm</td>
+      <td>Schwarz Corporate Solutions</td>
+      <td>Projektleiter Energiemarktprognosen (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5982821908?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=C7556E9065DF1257B16C1B2A5F4D2B2DEB45BB98' target='_blank'>🔗 Link</a><br><em>date: 29-11-2026</em><br><br>Senior Machine Learning Engineer / Data Scientist (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5994413231?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=B3D8921CE7E35DE11051269D5E2FFB1289E20A06' target='_blank'>🔗 Link</a><br><em>date: 08-12-2026</em></td>
+      <td>2026-12-08</td>
+    </tr>
+    <tr>
+      <td>Neckarsulm</td>
+      <td>Schwarz Digits</td>
+      <td>Duales Studium Wirtschaftsinformatik 2027 Neckarsulm (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5910621810?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=6E9166AB799C9C92E103756E5FA30B8F5C8FC044' target='_blank'>🔗 Link</a><br><em>date: 04-10-2026</em></td>
+      <td>2026-10-04</td>
+    </tr>
+    <tr>
+      <td>Neckarsulm</td>
+      <td>Technische Universität München</td>
+      <td>Assistenz (m/w/d) Finanzen und Controlling<br><a href='https://www.adzuna.de/land/ad/6002344968?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=A005E266A97236D306D87AD6417117E9BF2316AF' target='_blank'>🔗 Link</a><br><em>date: 13-12-2026</em></td>
+      <td>2026-12-13</td>
+    </tr>
+    <tr>
+      <td>Neuss</td>
+      <td>Creditreform</td>
+      <td>Team Lead Data Science, Statistik & ML (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6011802412?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=93CC331B67CBC8259AC43F1D80F517B1EDA74E34' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Norderstedt</td>
+      <td>Schülke & Mayr GmbH</td>
+      <td>Werkstudent/-in (m/w/d) Quality Management - Start Januar 2027<br><a href='https://www.adzuna.de/land/ad/5995872178?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=4FF17D5258BDC46BBBF98222E3371B0F2FE3594C' target='_blank'>🔗 Link</a><br><em>date: 09-12-2026</em></td>
+      <td>2026-12-09</td>
+    </tr>
+    <tr>
+      <td>Nuremberg</td>
+      <td>Career @ Symanto</td>
+      <td>Data Science Consultant (m/f/x/d)<br><a href='https://www.adzuna.de/details/5776860396?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 25-06-2026</em></td>
+      <td>2026-06-25</td>
+    </tr>
+    <tr>
+      <td>Nuremberg</td>
+      <td>Datev eG</td>
+      <td>Duales Studium Bachelor of Science in Data Science und Künstlicher Intelligenz (m/w/d), ab 09/2027<br><a href='https://www.adzuna.de/land/ad/6003488552?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=5AFD50DCA1C1195CEF5DCCF67761F2318F07E9CF' target='_blank'>🔗 Link</a><br><em>date: 14-12-2026</em></td>
+      <td>2026-12-14</td>
+    </tr>
+    <tr>
+      <td>Oberkochen</td>
+      <td>FERCHAU GmbH</td>
+      <td>AI Data Science Engineer (m/w/d)<br><a href='https://www.adzuna.de/details/5839580885?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 13-08-2026</em></td>
+      <td>2026-08-13</td>
+    </tr>
+    <tr>
+      <td>Oberkochen</td>
+      <td>ZEISS</td>
+      <td>Internship Data Science (f/m/x)<br><a href='https://www.adzuna.de/details/5984982545?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 01-12-2026</em><br><br>Data Science Expert (m/w/x)<br><a href='https://www.adzuna.de/details/5999988721?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-12-2026</em><br><br>Data Science Expert (f/m/x)<br><a href='https://www.adzuna.de/details/5999995780?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-12-2026</em></td>
+      <td>2026-12-11</td>
+    </tr>
+    <tr>
+      <td>Oberkochen</td>
+      <td>cigus GmbH</td>
+      <td>AI & Data Science Engineer (m/w/d)<br><a href='https://www.adzuna.de/details/5836692388?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 11-08-2026</em></td>
+      <td>2026-08-11</td>
+    </tr>
+    <tr>
+      <td>Oldenburg</td>
+      <td>EWE NETZ GmbH</td>
+      <td>Werkstudent Geschäftsfeldentwicklung (w/d/m)<br><a href='https://www.adzuna.de/land/ad/6009518597?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=67637D619C6E1390FFA083D298170F06B25EA792' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Osnabrück</td>
+      <td>GRIMME Landmaschinenfabrik SE & Co. KG</td>
+      <td>Praktikum im Bereich Computer Vision (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6013667445?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=51A4384274A3AC9A0D1C23BEB2D5C50CBAC21FCF' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Osnabrück</td>
+      <td>Hochschule Osnabrück</td>
+      <td>Professur für Health Data Science<br><a href='https://www.adzuna.de/details/6009852386?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em><br><br>Professorship in Health Data Science<br><a href='https://www.adzuna.de/details/6009852391?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Penzberg</td>
+      <td>Roche</td>
+      <td>Workforce Optimization / Strategies (Data Science) Intern<br><a href='https://www.adzuna.de/details/6005984709?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-12-2026</em></td>
+      <td>2026-12-16</td>
+    </tr>
+    <tr>
+      <td>Potsdam</td>
+      <td>Helmholtz-Zentrum für Geoforschung</td>
+      <td>Systemarchitekt:in (w_m_d) – NFDI4Earth<br><a href='https://www.adzuna.de/land/ad/6001842176?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=A76F1EFC337C4F1A25925F39AF6EC28BC7F4952E' target='_blank'>🔗 Link</a><br><em>date: 13-12-2026</em></td>
+      <td>2026-12-13</td>
+    </tr>
+    <tr>
+      <td>Radolfzell</td>
+      <td>Sybit GmbH</td>
+      <td>Duales Studium Data Science & KI (m/w/d) ab 01.09.2027<br><a href='https://www.adzuna.de/land/ad/5993440747?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=CEE4498183D4A449B3C53B3A9CB2B43EA018D9EA' target='_blank'>🔗 Link</a><br><em>date: 07-12-2026</em></td>
+      <td>2026-12-07</td>
+    </tr>
+    <tr>
+      <td>Riesa</td>
+      <td>DUALE HOCHSCHULE SACHSEN - Staatliche Studienakademie Riesa</td>
+      <td>W2-Professur für Computational Engineering and Data Science (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6008050194?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=867A2F89F5A63399D8716C520F26990FA7F92F3B' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Roding</td>
+      <td>MB Automation & Co. KG</td>
+      <td>Duales Studium im Bereich Künstliche Intelligenz und Data Science<br><a href='https://www.adzuna.de/details/5588400364?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-01-2026</em></td>
+      <td>2026-01-16</td>
+    </tr>
+    <tr>
+      <td>Rostock</td>
+      <td>Liebherr-Rostock GmbH</td>
+      <td>Werkstudent (m/w/d) Digitalisierung & Datenanalyse - Produktion<br><a href='https://www.adzuna.de/land/ad/5985341937?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=EA8F546D5E3AECC5397132484B559510F66A0724' target='_blank'>🔗 Link</a><br><em>date: 01-12-2026</em></td>
+      <td>2026-12-01</td>
+    </tr>
+    <tr>
+      <td>Salzgitter</td>
+      <td>Salzgitter Flachstahl GmbH</td>
+      <td>Studien-/ Abschlussarbeit im Bereich Data Science<br><a href='https://www.adzuna.de/details/6000611648?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 12-12-2026</em></td>
+      <td>2026-12-12</td>
+    </tr>
+    <tr>
+      <td>Schwarzheide</td>
+      <td>Basf France</td>
+      <td>Praktikum Data Science in der Digitalisierung (m/w/d)<br><a href='https://www.adzuna.de/details/5062249327?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 24-02-2025</em></td>
+      <td>2025-02-24</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>AP Sensing GmbH</td>
+      <td>Masterand (m/w/d) - Thesis: Entwicklung einer KI-gestützten Smart-Factory-Plattform mit Web-Backbone und E-Label-Integration<br><a href='https://www.adzuna.de/land/ad/6005366733?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=D32164023992EEEB38DB3F407A66D7FEF9E80FEB' target='_blank'>🔗 Link</a><br><em>date: 15-12-2026</em></td>
+      <td>2026-12-15</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Almato AG</td>
+      <td>Semantic Developer (all genders)<br><a href='https://www.adzuna.de/land/ad/5990929868?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=2A8878FC246389AE1A8DF4668812A37344DE7499' target='_blank'>🔗 Link</a><br><em>date: 05-12-2026</em><br><br>Presales Engineer / Business Development Manager (all genders) – KI und semantische Datenplattform<br><a href='https://www.adzuna.de/land/ad/6001988064?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=DECBD34A5657F42C847B404BFC83C66EEFFB39F0' target='_blank'>🔗 Link</a><br><em>date: 13-12-2026</em></td>
+      <td>2026-12-13</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Bosch Gruppe</td>
+      <td>Junior Managers Program (Trainee) - Starte deine Leadership Journey im Bereich R&D<br><a href='https://www.adzuna.de/land/ad/6007114240?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=0FF3E51096B93984DE28E7F498C3D900BA8125C7' target='_blank'>🔗 Link</a><br><em>date: 16-12-2026</em></td>
+      <td>2026-12-16</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Clade GmbH</td>
+      <td>Spectroscopy and Data Science Specialist (all genders)<br><a href='https://www.adzuna.de/details/6006485781?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 16-12-2026</em></td>
+      <td>2026-12-16</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Daimler Truck AG</td>
+      <td>Abschlussarbeit ePowertrain Integration (Powertrain Concept & Data Analytics) ab Februar 2027<br><a href='https://www.adzuna.de/land/ad/6007562133?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=C33D41E463115BCFFE049A2FEDC75F0F190FD380' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em></td>
+      <td>2026-12-17</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>FERCHAU Contract GmbH</td>
+      <td>Product Owner Data Science (m/w/d)<br><a href='https://www.adzuna.de/details/5980449115?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 27-11-2026</em></td>
+      <td>2026-11-27</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>HCIE</td>
+      <td>Data Science Expert (m/w/d)<br><a href='https://www.adzuna.de/details/5878627490?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 10-09-2026</em></td>
+      <td>2026-09-10</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Lehmann + Pioneers Digital GmbH</td>
+      <td>Anwendungsberater Mobile Anwendungen (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5970162337?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=88A211BD1DE37AEFFF1E8BBDF33ACE13919C4015' target='_blank'>🔗 Link</a><br><em>date: 18-11-2026</em></td>
+      <td>2026-11-18</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Mercedes-Benz AG</td>
+      <td>Student*in für Masterarbeit Data Engineering / Data Science / Softwareentwicklung<br><a href='https://www.adzuna.de/land/ad/6011011797?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=F19241579A62E424612FE0DC211375CAEEF344DD' target='_blank'>🔗 Link</a><br><em>date: 19-12-2026</em><br><br>Student*in Masterarbeit: KI-gestützte Früherkennung kritischer Ladungsträgerengpässe<br><a href='https://www.adzuna.de/land/ad/6012344833?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=DBEA618A4D06A93376DCC6215E7140CF6BEB0324' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em><br><br>Praktikant*in künstliche Intelligenz Projektleitung Entwicklung Compact Cars & Core BEV<br><a href='https://www.adzuna.de/land/ad/6010200879?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=46F27885078A144DE1FD8BEF3FB9161F1B9F6F2C' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em><br><br>Praktikant*in Zuverlässigkeit Antrieb (Pflicht-Praktikum)<br><a href='https://www.adzuna.de/land/ad/6008770026?se=3Pz0DFz98RGwR-gctU1baw&utm_medium=api&utm_source=a4bcf954&v=4D7FFC574D61659E4DFA0FBE720205211835AFFE' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em><br><br>Praktikant*in Digitales Produktmanagement In-Car & Architektur Customer Service (Pflicht-Praktikum)<br><a href='https://www.adzuna.de/land/ad/5988109004?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=AD0379DC3A45829D8E4626C3F2CADBA423261B87' target='_blank'>🔗 Link</a><br><em>date: 03-12-2026</em><br><br>Praktikant*in Agentische Automatisierung in CAD und CAE<br><a href='https://www.adzuna.de/land/ad/5996441219?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=CABF2AEDBEF52E0542C20B7CF01A764A81A8F235' target='_blank'>🔗 Link</a><br><em>date: 09-12-2026</em><br><br>Werkstudent*in Fahrbarkeit & Betriebsstrategie zukünftiger Antriebssysteme<br><a href='https://www.adzuna.de/land/ad/6007561910?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=FFE3BD9E29BBD63B91C0B017DB22995E1FFBD590' target='_blank'>🔗 Link</a><br><em>date: 17-12-2026</em><br><br>Praktikant*in Customer Service Reporting & Market Management Steering (Pflicht-Praktikum)<br><a href='https://www.adzuna.de/land/ad/6001329257?se=oLWxD1z98RGIsuCVPqQ2Yg&utm_medium=api&utm_source=a4bcf954&v=69F0A4DC964063109E852EAB48A27F68F0666FBF' target='_blank'>🔗 Link</a><br><em>date: 12-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>NVBW - Nahverkehrsgesellschaft Baden-Württemberg mbH</td>
+      <td>Werkstudent:in (m/w/d) im Team Daten und Dienste im Öffentlichen Verkehr (ca. 8-15h/Woche)<br><a href='https://www.adzuna.de/land/ad/5990010687?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=EAD845347E92FEEEE16AE12EBC61E60D95330CD8' target='_blank'>🔗 Link</a><br><em>date: 04-12-2026</em></td>
+      <td>2026-12-04</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>S-Communication Services GmbH</td>
+      <td>Junior Data Engineer (m/w/d)<br><a href='https://www.adzuna.de/land/ad/6013647535?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=9E6DF51CC8C8D8C89868AA95C007606A642C906C' target='_blank'>🔗 Link</a><br><em>date: 20-12-2026</em></td>
+      <td>2026-12-20</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>TRUMPF Group</td>
+      <td>Praktikum im Bereich Data Engineering und Data Science (SS27)<br><a href='https://www.adzuna.de/details/5908332745?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 02-10-2026</em></td>
+      <td>2026-10-02</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Theobald Software GmbH</td>
+      <td>Product Manager Strategic Partnerships (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5983283929?se=Gk9eDlz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=DB0DEE7EA919CA3514656253D493C7B2B1BB29CB' target='_blank'>🔗 Link</a><br><em>date: 30-11-2026</em></td>
+      <td>2026-11-30</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>Trelleborg Sealing Solutions Germany GmbH</td>
+      <td>Duales Studium Wirtschaftsinformatik-Data Science, Studienbeginn 2027 (m/w/d)<br><a href='https://www.adzuna.de/land/ad/5930031927?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=D680123AEEC8A6EB758A7D616FD22C66F7D99F03' target='_blank'>🔗 Link</a><br><em>date: 16-10-2026</em></td>
+      <td>2026-10-16</td>
+    </tr>
+    <tr>
+      <td>Stuttgart</td>
+      <td>WGV - Württembergische Gemeinde-Versicherung a.G.</td>
+      <td>DHBW-Studium Bachelor of Science – Wirtschaftsinformatik Data Science<br><a href='https://www.adzuna.de/land/ad/6005573402?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=8ED5D0360B2FFD1B668F2FD1932D2D3356E5D129' target='_blank'>🔗 Link</a><br><em>date: 16-12-2026</em></td>
+      <td>2026-12-16</td>
+    </tr>
+    <tr>
+      <td>Tiengen</td>
+      <td>BBC Cellpack GmbH</td>
+      <td>Dualer Student (m/w/d) Data Science und Künstliche Intelligenz – Digitale Produktion (B.Sc.) ab Oktober 2027<br><a href='https://www.adzuna.de/land/ad/6009054453?se=jJlBClz98RGyMagwGNGV9w&utm_medium=api&utm_source=a4bcf954&v=5DE18D8266BDA3064AFDFA10D4DC5A277DD5723E' target='_blank'>🔗 Link</a><br><em>date: 18-12-2026</em></td>
+      <td>2026-12-18</td>
+    </tr>
+    <tr>
+      <td>Waldsee</td>
+      <td>Versandhaus Walz GmbH</td>
+      <td>Duales Studium (B.Sc.) Date Science & Künstliche Intelligenz (m/w/d) für 2027<br><a href='https://www.adzuna.de/land/ad/5944836661?se=IjOsC1z98RGnXsKDd3zf8A&utm_medium=api&utm_source=a4bcf954&v=3D6D4A2996D4CD2730FEF35762C3AED2D039D86C' target='_blank'>🔗 Link</a><br><em>date: 28-10-2026</em></td>
+      <td>2026-10-28</td>
+    </tr>
+    <tr>
+      <td>Weil am Rhein</td>
+      <td>Sparkassen Personalberatung GmbH</td>
+      <td>Bachelor Data Science und Künstliche Intelligenz (B.Sc.)<br><a href='https://www.adzuna.de/details/5976919790?utm_medium=api&utm_source=a4bcf954' target='_blank'>🔗 Link</a><br><em>date: 24-11-2026</em></td>
+      <td>2026-11-24</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+$(document).ready(function() {
+    var table = $('#jobTable').DataTable({
+        "pageLength": 10,
+        "lengthMenu": [5, 10, 20, 50],
+        "order": [[3, 'desc']],
+        "columnDefs": [
+            {
+                "targets": 3,
+                "visible": false,
+                "searchable": false
+            }
+        ]
+    });
+
+    // Populate City filter dropdown
+    var uniqueCities = table.column(0).data().unique().sort();
+    uniqueCities.toArray().forEach(function(city) {
+        $('#cityFilter').append(`<option value="${city}">${city}</option>`);
+    });
+
+    // Filter table by selected city
+    $('#cityFilter').on('change', function() {
+        var selected = $(this).val();
+        if (selected) {
+            table.column(0).search('^' + selected + '$', true, false).draw();
+        } else {
+            table.column(0).search('').draw();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
